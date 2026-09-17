@@ -1,13 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
     "-%@" : {
-
-    },
-    "%@" : {
 
     },
     "%@ of %@ (%@)" : {
@@ -101,9 +95,6 @@
           }
         }
       }
-    },
-    "Add Torrent" : {
-
     },
     "add.dismiss.message" : {
       "extractionState" : "manual",
@@ -1398,12 +1389,6 @@
           }
         }
       }
-    },
-    "Delete Keeping Files" : {
-
-    },
-    "Delete With Files" : {
-
     },
     "details.actions" : {
       "localizations" : {
@@ -3797,9 +3782,6 @@
         }
       }
     },
-    "Dict: %@" : {
-
-    },
     "Displaying via AirPlay" : {
       "localizations" : {
         "de" : {
@@ -3985,6 +3967,7 @@
       }
     },
     "expire.exit" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4031,6 +4014,7 @@
       }
     },
     "expire.message" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4077,6 +4061,7 @@
       }
     },
     "expire.title" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4123,6 +4108,7 @@
       }
     },
     "expire.update" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4306,9 +4292,6 @@
         }
       }
     },
-    "Files" : {
-
-    },
     "For AirPlay-compatible devices, use system Screen Mirroring" : {
       "localizations" : {
         "de" : {
@@ -4354,9 +4337,6 @@
           }
         }
       }
-    },
-    "General" : {
-
     },
     "initialSetup.cellular.allowCheck.confirm" : {
       "localizations" : {
@@ -4773,6 +4753,7 @@
       }
     },
     "iTorrent" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7401,9 +7382,6 @@
         }
       }
     },
-    "Peers" : {
-
-    },
     "Play on" : {
       "localizations" : {
         "de" : {
@@ -8189,6 +8167,7 @@
       }
     },
     "preferences.background" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8235,6 +8214,7 @@
       }
     },
     "preferences.background.enable" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8281,6 +8261,7 @@
       }
     },
     "preferences.background.location.indicator.enable" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8327,6 +8308,7 @@
       }
     },
     "preferences.background.mode" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8373,6 +8355,7 @@
       }
     },
     "preferences.background.mode.action" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11869,9 +11852,6 @@
         }
       }
     },
-    "Primary Info" : {
-
-    },
     "prioriry.change.title" : {
       "localizations" : {
         "de" : {
@@ -13343,9 +13323,6 @@
           }
         }
       }
-    },
-    "Search" : {
-
     },
     "Searching…" : {
       "localizations" : {
@@ -14911,9 +14888,6 @@
         }
       }
     },
-    "Trackers" : {
-
-    },
     "trackers.action.copy" : {
       "localizations" : {
         "de" : {
@@ -15191,6 +15165,7 @@
       }
     },
     "trackers.add.message.single" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15283,6 +15258,7 @@
       }
     },
     "trackers.add.title.single" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15695,9 +15671,6 @@
           }
         }
       }
-    },
-    "Transfer" : {
-
     },
     "Video" : {
       "localizations" : {
