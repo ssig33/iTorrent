@@ -1,0 +1,150 @@
+name: iTorrent
+options:
+  deploymentTarget:
+    iOS: "16.1"
+  developmentLanguage: en
+
+configs:
+  Debug: debug
+  RelWithDebInfo: debug
+  Release: release
+
+settings:
+  DEVELOPMENT_TEAM: QXF7ZWFA28
+  CODE_SIGN_STYLE: Automatic
+  MARKETING_VERSION: 2.2.0
+  CURRENT_PROJECT_VERSION: 1
+  VERSIONING_SYSTEM: apple-generic
+  SWIFT_VERSION: "5.0"
+  SWIFT_STRICT_CONCURRENCY: minimal
+  SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE: true
+  SWIFT_UPCOMING_FEATURE_DEPRECATE_APPLICATION_MAIN: true
+  SWIFT_UPCOMING_FEATURE_DISABLE_OUTWARD_ACTOR_ISOLATION: true
+  SWIFT_UPCOMING_FEATURE_FORWARD_TRAILING_CLOSURES: true
+  SWIFT_UPCOMING_FEATURE_GLOBAL_CONCURRENCY: true
+  SWIFT_UPCOMING_FEATURE_IMPLICIT_OPEN_EXISTENTIALS: true
+  SWIFT_UPCOMING_FEATURE_IMPORT_OBJC_FORWARD_DECLS: true
+  SWIFT_UPCOMING_FEATURE_INFER_SENDABLE_FROM_CAPTURES: true
+  SWIFT_UPCOMING_FEATURE_ISOLATED_DEFAULT_VALUES: true
+  SWIFT_UPCOMING_FEATURE_REGION_BASED_ISOLATION: true
+  CLANG_CXX_LANGUAGE_STANDARD: gnu++20
+  GCC_C_LANGUAGE_STANDARD: gnu17
+  ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: true
+  LOCALIZATION_PREFERS_STRING_CATALOGS: true
+  ENABLE_USER_SCRIPT_SANDBOXING: true
+
+projectReferences:
+  LibTorrent:
+    path: Submodules/LibTorrent-Swift/LibTorrent.xcodeproj
+
+packages:
+  MvvmFoundation:
+    path: Submodules/MVVMFoundation
+  GCDWebServer:
+    path: Submodules/GCDWebServer
+  SwiftVLC:
+    path: Submodules/SwiftVLC
+  SWXMLHash:
+    url: https://github.com/drmohundro/SWXMLHash.git
+    from: 7.0.2
+  OpenSSL:
+    url: https://github.com/krzyzanowskim/OpenSSL.git
+    from: 3.1.5004
+  MarqueeText:
+    url: https://github.com/joekndy/MarqueeText.git
+    branch: master
+  CombineCocoa:
+    url: https://github.com/XITRIX/CombineCocoa.git
+    branch: main
+  swift-perception:
+    url: https://github.com/pointfreeco/swift-perception.git
+    from: 2.0.10
+
+schemes:
+  iTorrent:
+    build:
+      targets:
+        iTorrent: all
+    run:
+      config: RelWithDebInfo
+    profile:
+      config: Release
+    archive:
+      config: Release
+
+targets:
+  iTorrent:
+    platform: iOS
+    type: application
+    deploymentTarget: "16.0"
+    sources:
+      - path: iTorrent
+        excludes:
+          - Services/LiveActivityService.swift
+          - Utils/Extensions/Combine/CombineLatest/CombineLatest5.swift
+          - Utils/Extensions/Combine/CombineLatest/CombineLatest6.swift
+      - ProgressWidget/ProgressWidgetAttributes.swift
+    dependencies:
+      - target: ProgressWidgetExtension
+      - target: LibTorrent/LibTorrent
+      - sdk: AppTrackingTransparency.framework
+      - package: MvvmFoundation
+      - package: GCDWebServer
+        product: GCDWebServers
+      - package: SwiftVLC
+      - package: SWXMLHash
+      - package: OpenSSL
+      - package: CombineCocoa
+      - package: swift-perception
+        product: Perception
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.ssig33.iTorrent
+      CODE_SIGN_ENTITLEMENTS: iTorrent/Core/Assets/iTorrent.entitlements
+      GENERATE_INFOPLIST_FILE: true
+      INFOPLIST_FILE: iTorrent/Core/Assets/Info.plist
+      INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
+      INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: true
+      INFOPLIST_KEY_NSLocalNetworkUsageDescription: "iTorrent uses the local network to discover playback devices and cast video on your network."
+      INFOPLIST_KEY_NSSupportsLiveActivities: true
+      INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: true
+      INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      INFOPLIST_KEY_UISupportsDocumentBrowser: false
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: true
+      OTHER_LDFLAGS: "-ObjC"
+      SWIFT_EMIT_LOC_STRINGS: true
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SUPPORTS_MACCATALYST: false
+      SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: false
+      SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+
+  ProgressWidgetExtension:
+    platform: iOS
+    type: app-extension
+    deploymentTarget: "16.1"
+    sources:
+      - path: ProgressWidget
+        excludes:
+          - ProgressWidget.swift
+      - iTorrent/Core/Assets/Localizable.xcstrings
+      - iTorrent/Services/IntentsService/Intents/PauseTorrentIntent.swift
+      - iTorrent/Utils/Extensions/SpeedFormat.swift
+      - iTorrent/Utils/LocalizationAttribute.swift
+      - iTorrent/Utils/UserDefaults+AppGroup.swift
+    dependencies:
+      - package: MarqueeText
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.ssig33.iTorrent.ProgressWidget
+      CODE_SIGN_ENTITLEMENTS: ProgressWidget/ProgressWidgetExtension.entitlements
+      GENERATE_INFOPLIST_FILE: true
+      INFOPLIST_FILE: ProgressWidget/Info.plist
+      INFOPLIST_KEY_CFBundleDisplayName: ProgressWidget
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) XCODE16"
+      SWIFT_EMIT_LOC_STRINGS: true
+      SKIP_INSTALL: true
+      TARGETED_DEVICE_FAMILY: "1,2"
