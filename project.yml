@@ -1,7 +1,7 @@
 name: iTorrent
 options:
   deploymentTarget:
-    iOS: "16.1"
+    iOS: "27.0"
   developmentLanguage: en
 
 configs:
@@ -76,7 +76,6 @@ targets:
   iTorrent:
     platform: iOS
     type: application
-    deploymentTarget: "16.0"
     sources:
       - path: iTorrent
         excludes:
@@ -124,7 +123,6 @@ targets:
   ProgressWidgetExtension:
     platform: iOS
     type: app-extension
-    deploymentTarget: "16.1"
     sources:
       - path: ProgressWidget
         excludes:
