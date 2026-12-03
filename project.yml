@@ -1,7 +1,7 @@
 name: iTorrent
 options:
   deploymentTarget:
-    iOS: "27.0"
+    iOS: "27.1"
   developmentLanguage: en
 
 configs:
