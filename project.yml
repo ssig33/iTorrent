@@ -104,6 +104,8 @@ targets:
       INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
       INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: true
       INFOPLIST_KEY_NSLocalNetworkUsageDescription: "iTorrent uses the local network to discover playback devices and cast video on your network."
+      INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "iTorrent uses your location to keep downloading in the background."
+      INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "iTorrent uses your location to keep downloading in the background."
       INFOPLIST_KEY_NSSupportsLiveActivities: true
       INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: true
       INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
