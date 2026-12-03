@@ -4,8 +4,8 @@ A torrent client for iOS and iPadOS. This repository is a fork of [XITRIX/iTorre
 
 ## Requirements
 
-- An Apple Silicon Mac with Xcode 27
-- iOS / iPadOS 27 or later on the target device
+- An Apple Silicon Mac with Xcode 27.1 or later
+- iOS / iPadOS 27.1 or later on the target device
 - [Homebrew](https://brew.sh) packages:
 
 ```sh
