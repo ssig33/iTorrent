@@ -14,18 +14,15 @@ public extension UIViewController {
 #if os(visionOS)
         return nil
 #else
-        guard #available(iOS 15.0, *),
-              let sheet = sheetPresentationController
+        guard let sheet = sheetPresentationController
         else { return nil }
 
         sheet.prefersGrabberVisible = showGrabber
         if let delegate {
             sheet.delegate = delegate
         }
-        /// If UIScrollView is not presented,
-        /// or iOS 16 is not available, than set default detents
-        guard let scrollView,
-              #available(iOS 16.0, *)
+        /// If UIScrollView is not presented, than set default detents
+        guard let scrollView
         else {
             sheet.detents = [.medium(), .large()]
             return nil

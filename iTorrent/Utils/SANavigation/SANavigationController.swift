@@ -20,12 +20,9 @@ public class SANavigationController: UINavigationController {
     override public func viewDidLoad() {
         super.viewDidLoad()
 
-        // Glitchy behaviour on iOS less than 11
-        if #available(iOS 11, *) {
-            self.view.addGestureRecognizer(self.fullScreenPanGestureRecognizer)
-            fullScreenPanGestureRecognizer.delegate = self
-            delegate = self
-        }
+        self.view.addGestureRecognizer(self.fullScreenPanGestureRecognizer)
+        fullScreenPanGestureRecognizer.delegate = self
+        delegate = self
     }
 
     private lazy var fullScreenPanGestureRecognizer: UIPanGestureRecognizer = {
@@ -79,10 +76,7 @@ extension SANavigationController: UIGestureRecognizerDelegate {
         // Do not allow pop if it locked
         guard !locker else { return false }
 
-        var isLeftToRight = true
-        if #available(iOS 10.0, *) {
-            isLeftToRight = view.effectiveUserInterfaceLayoutDirection == .leftToRight
-        }
+        let isLeftToRight = view.effectiveUserInterfaceLayoutDirection == .leftToRight
 
         guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
 
