@@ -36,18 +36,6 @@ class TorrentDetailsViewController<VM: TorrentDetailsViewModel>: BaseCollectionV
                 shareButton.isEnabled = available
             }
 
-            viewModel.$canResume.sink { [unowned self] canResume in
-                if #unavailable(iOS 26) {
-                    playButton.isEnabled = canResume
-                }
-            }
-
-            viewModel.$canPause.sink { [unowned self] canPause in
-                if #unavailable(iOS 26) {
-                    pauseButton.isEnabled = canPause
-                }
-            }
-
             Publishers.CombineLatest(viewModel.$canResume, viewModel.$canPause)
                 .debounce(for: .milliseconds(1), scheduler: UIScheduler.shared)
                 .sink { [unowned self] _, _ in
